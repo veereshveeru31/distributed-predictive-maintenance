@@ -1,0 +1,281 @@
+{
+    "version": 1,
+    "author": "K Veeresh",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-pi-pico-w",
+            "id": "pico",
+            "top": 10.75,
+            "left": 27.45,
+            "rotate": 90,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-a4988",
+            "id": "drv1",
+            "top": -81.6,
+            "left": 158.4,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-relay-module",
+            "id": "relay1",
+            "top": 221,
+            "left": 163.2,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-potentiometer",
+            "id": "pot1",
+            "top": 299.7,
+            "left": -152.6,
+            "rotate": 180,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led1",
+            "top": -205.2,
+            "left": -15.4,
+            "attrs": {
+                "color": "red"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": -91.2,
+            "left": -0.55,
+            "rotate": 90,
+            "attrs": {
+                "value": "220"
+            }
+        },
+        {
+            "type": "wokwi-stepper-motor",
+            "id": "stepper1",
+            "top": -293.99,
+            "left": 384.43,
+            "attrs": {
+                "size": "17"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "pico:GP0",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "pico:GP1",
+            "$serialMonitor:TX",
+            "",
+            []
+        ],
+        [
+            "drv1:STEP",
+            "pico:GP2",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "drv1:DIR",
+            "pico:GP3",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "drv1:ENABLE",
+            "pico:GP4",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "drv1:RESET",
+            "drv1:SLEEP",
+            "green",
+            [
+                "h-10"
+            ]
+        ],
+        [
+            "drv1:SLEEP",
+            "pico:3V3",
+            "red",
+            [
+                "h-20",
+                "v190"
+            ]
+        ],
+        [
+            "drv1:VDD",
+            "pico:3V3",
+            "red",
+            [
+                "h28.95",
+                "v211.28",
+                "h-124.8"
+            ]
+        ],
+        [
+            "drv1:GND.1",
+            "pico:GND.1",
+            "black",
+            [
+                "v57.68",
+                "h-76.65"
+            ]
+        ],
+        [
+            "drv1:GND.2",
+            "pico:GND.1",
+            "black",
+            [
+                "h19.35",
+                "v96.08",
+                "h-86.4"
+            ]
+        ],
+        [
+            "relay1:VCC",
+            "pico:3V3",
+            "red",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "pico:GND.5",
+            "relay1:GND",
+            "black",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "pico:GP5",
+            "relay1:IN",
+            "green",
+            [
+                "v182.4",
+                "h9.6"
+            ]
+        ],
+        [
+            "pico:VBUS",
+            "relay1:COM",
+            "red",
+            [
+                "v48.31",
+                "h182.4",
+                "v57.6"
+            ]
+        ],
+        [
+            "relay1:NO",
+            "drv1:VMOT",
+            "red",
+            [
+                "h87.6",
+                "v-385.8",
+                "h-163.2"
+            ]
+        ],
+        [
+            "pot1:VCC",
+            "pico:3V3",
+            "red",
+            [
+                "v-38.4",
+                "h240.8"
+            ]
+        ],
+        [
+            "pico:GP26",
+            "pot1:SIG",
+            "green",
+            [
+                "v48.31",
+                "h-192"
+            ]
+        ],
+        [
+            "pico:GND.6",
+            "pot1:GND",
+            "black",
+            [
+                "v38.71",
+                "h-153.6"
+            ]
+        ],
+        [
+            "drv1:1A",
+            "stepper1:A+",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "drv1:1B",
+            "stepper1:A-",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "drv1:2A",
+            "stepper1:B+",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "drv1:2B",
+            "stepper1:B-",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "pico:GP6",
+            "r1:2",
+            "green",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "r1:1",
+            "led1:A",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "led1:C",
+            "pico:GND.4",
+            "black",
+            [
+                "v0"
+            ]
+        ]
+    ],
+    "serialMonitor": {
+        "display": "always"
+    },
+    "dependencies": {}
+}

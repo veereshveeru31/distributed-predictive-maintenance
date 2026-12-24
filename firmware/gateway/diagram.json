@@ -1,0 +1,218 @@
+{
+    "version": 1,
+    "author": "K Veeresh",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-esp32-devkit-c-v4",
+            "id": "esp",
+            "top": -20.34,
+            "left": -60.7,
+            "rotate": 270,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led1",
+            "top": 328,
+            "left": -91.8,
+            "rotate": 180,
+            "attrs": {
+                "color": "red"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led2",
+            "top": 328,
+            "left": -15,
+            "rotate": 180,
+            "attrs": {
+                "color": "red"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led3",
+            "top": 328,
+            "left": 52.2,
+            "rotate": 180,
+            "attrs": {
+                "color": "red"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": 273.6,
+            "left": -106.15,
+            "rotate": 90,
+            "attrs": {
+                "value": "1000"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r2",
+            "top": 273.6,
+            "left": -29.35,
+            "rotate": 90,
+            "attrs": {
+                "value": "1000"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r3",
+            "top": 273.6,
+            "left": 37.85,
+            "rotate": 90,
+            "attrs": {
+                "value": "1000"
+            }
+        },
+        {
+            "type": "board-ssd1306",
+            "id": "oled1",
+            "top": 262.34,
+            "left": 211.43,
+            "attrs": {
+                "i2cAddress": "0x3c"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "esp:TX",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "esp:RX",
+            "$serialMonitor:TX",
+            "",
+            []
+        ],
+        [
+            "led1:A",
+            "r1:2",
+            "green",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "led2:A",
+            "r2:2",
+            "green",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "r3:2",
+            "led3:A",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "oled1:GND",
+            "esp:GND.1",
+            "black",
+            [
+                "v-105.6",
+                "h-38.4"
+            ]
+        ],
+        [
+            "esp:3V3",
+            "oled1:VCC",
+            "red",
+            [
+                "v47.85",
+                "h345.6"
+            ]
+        ],
+        [
+            "esp:21",
+            "oled1:SDA",
+            "green",
+            [
+                "v-38.4",
+                "h326.4",
+                "v9.6"
+            ]
+        ],
+        [
+            "esp:22",
+            "oled1:SCL",
+            "green",
+            [
+                "v-19.2",
+                "h336",
+                "v-9.6"
+            ]
+        ],
+        [
+            "r1:1",
+            "esp:25",
+            "green",
+            [
+                "h0",
+                "v-57.6",
+                "h67.2"
+            ]
+        ],
+        [
+            "r2:1",
+            "esp:26",
+            "green",
+            [
+                "h0"
+            ]
+        ],
+        [
+            "r3:1",
+            "esp:27",
+            "green",
+            [
+                "h0",
+                "v-57.6",
+                "h-57.6"
+            ]
+        ],
+        [
+            "led1:C",
+            "esp:GND.1",
+            "green",
+            [
+                "v-124.8",
+                "h105.2"
+            ]
+        ],
+        [
+            "led2:C",
+            "esp:GND.1",
+            "green",
+            [
+                "v0",
+                "h38"
+            ]
+        ],
+        [
+            "led3:C",
+            "esp:GND.1",
+            "green",
+            [
+                "v-9.6",
+                "h18.8",
+                "v-182.4",
+                "h-9.6"
+            ]
+        ]
+    ],
+    "dependencies": {}
+}
