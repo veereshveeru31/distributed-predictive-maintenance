@@ -108,11 +108,20 @@ http://localhost:3000
 
 ### Remote Access
 
-```bash
-cloudflared tunnel --url http://localhost:3000
-```
 
-The generated URL provides temporary remote access to Grafana. Authentication is required.
+### Access Grafana Locally
+
+http://localhost:3000
+
+Available when the backend services are running on your local machine.
+
+### Live Dashboard (Remote Access)
+
+[View Live Predictive Maintenance Dashboard](https://suggestions-necessary-drilling-governmental.trycloudflare.com)
+
+Grafana login credentials are required to access the dashboard.
+
+Note: The live dashboard is temporarily hosted using Cloudflare Tunnel and is accessible only while the host machine, Docker services, and tunnel are running.
 
 ## Project Status
 
